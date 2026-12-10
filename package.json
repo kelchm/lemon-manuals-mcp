@@ -10,13 +10,13 @@
     "live-corpus": "bun test/corpus-regression.ts"
   },
   "dependencies": {
-    "@mixmark-io/domino": "^2.2.0",
-    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@mixmark-io/domino": "^2.3.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/turndown": "^5.0.6",
-    "turndown": "^7.2.4",
-    "zod": "^4.4.3"
+    "turndown": "^7.2.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "bun-types": "^1.3.14"
+    "bun-types": "^1.4.5"
   }
 }
