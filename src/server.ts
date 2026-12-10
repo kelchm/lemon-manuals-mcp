@@ -25,7 +25,10 @@ export function buildServer(
   baseUrl: string,
   manualIndex = new ManualSearchIndex(),
 ): McpServer {
-  const server = new McpServer({ name: "lemon-manuals", version: "0.3.0" });
+  const server = new McpServer(
+    { name: "lemon-manuals", version: "0.3.0" },
+    { maxToolInputElements: 100 },
+  );
 
   server.registerTool(
     "list_makes",

@@ -56,6 +56,8 @@ const httpServer = createServer(async (req, res) => {
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
       enableJsonResponse: true,
+      // Manuals and images travel in responses. Requests carry paths and queries.
+      maxRequestBodySize: 64 * 1024,
     });
     res.on("close", () => void transport.close());
     await buildServer(index, BASE_URL, manualIndex).connect(transport);
