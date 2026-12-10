@@ -1,0 +1,20 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended", "helpers:pinGitHubActionDigests", "docker:pinDigests"],
+  enabledManagers: ["bun", "mise", "dockerfile", "github-actions"],
+
+  vulnerabilityAlerts: { enabled: true },
+  osvVulnerabilityAlerts: true,
+  schedule: ["before 6am on saturday"],
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ["before 6am on saturday"],
+  },
+
+  packageRules: [
+    // Bun extraction does not report locked versions. Use the manifest floor
+    // so alerts can detect fixes that already fit the declared range.
+    { matchManagers: ["bun"], rangeStrategy: "bump" },
+    { matchManagers: ["github-actions"], groupName: "GitHub Actions" },
+  ],
+}
